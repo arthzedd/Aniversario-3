@@ -1,0 +1,11 @@
+365 — Santi & Valen
+====================
+
+1. Descomprimí toda la carpeta "365-santi-y-valen".
+2. Abrí "index.html" con Chrome, Firefox o Edge.
+3. No muevas la carpeta "fotos": la web la necesita para mostrar las imágenes.
+
+Las fotografías están ordenadas según los nombres 1 al 20 del ZIP original.
+Para publicar la web, subí juntos index.html y la carpeta fotos a tu servicio de hosting.
+
+La playlist de Spotify se puede configurar editando la variable spotifyPlaylist al final de index.html.

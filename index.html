@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2e9d8">
+  <title>365 — Santi &amp; Valen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper:#f2e9d8; --paper2:#e9deca; --ink:#34332f; --muted:#777267;
+      --red:#b94c4c; --olive:#a6a18e; --line:rgba(52,51,47,.18);
+      --shadow:0 14px 35px rgba(52,43,31,.13);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.19'/%3E%3C/svg%3E")}
+    a{color:inherit}
+    button{font:inherit}
+    .wrap{width:min(1080px,calc(100% - 38px));margin:auto}
+    .topline{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+    .topline span:last-child{color:var(--red)}
+    .hero{min-height:86vh;display:grid;grid-template-columns:1.02fr .98fr;gap:35px;align-items:center;padding:65px 0 75px}
+    .eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:700}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:clamp(4rem,10vw,8.8rem)/.84 "DM Serif Display",serif;letter-spacing:-.065em;margin:24px 0}
+    h1 em{color:var(--red);font-weight:400}
+    .hero-copy{font-size:1.02rem;line-height:1.8;max-width:440px;color:#5e5a51}
+    .scribble{font:2rem "Caveat",cursive;color:var(--red);transform:rotate(-4deg);display:inline-block;margin:15px 0 28px}
+    .primary{display:inline-flex;align-items:center;gap:13px;border:1px solid var(--ink);padding:14px 20px;text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:700;transition:.2s;background:transparent;cursor:pointer}
+    .primary:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+    .cover{position:relative;max-width:460px;width:100%;margin:auto;transform:rotate(2deg);background:#e7dcc8;padding:17px 17px 55px;box-shadow:var(--shadow)}
+    .cover:before,.tape:before{content:"";position:absolute;width:105px;height:27px;background:rgba(190,169,124,.48);top:-10px;left:38%;transform:rotate(-5deg)}
+    .cover-art{height:475px;position:relative;overflow:hidden;background:linear-gradient(145deg,#c9b99d,#ece0ca 48%,#a5a08b);display:flex;align-items:center;justify-content:center;text-align:center}
+    .cover-art:before{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(52,51,47,.35);border-radius:50%}
+    .cover-art:after{content:"";position:absolute;width:190px;height:190px;border:1px dashed rgba(52,51,47,.4);border-radius:50%}
+    .cover-art:before,.cover-art:after{display:none}
+    .cover-photo{width:100%;height:100%;object-fit:cover;display:block}
+    .cover-note{position:absolute;bottom:19px;left:0;right:0;text-align:center;font:1.45rem "Caveat",cursive}
+    .section{padding:88px 0;border-top:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}
+    .section h2{font:clamp(2.7rem,6vw,5rem)/.95 "DM Serif Display",serif;letter-spacing:-.045em;margin:10px 0}
+    .section-intro{max-width:390px;color:var(--muted);line-height:1.7;font-size:.92rem}
+    .chapter{font:1.5rem "Caveat",cursive;color:var(--red)}
+    .timeline{max-width:760px;margin:0 auto;position:relative}
+    .timeline:before{content:"";position:absolute;left:18px;top:5px;bottom:5px;width:1px;background:var(--line)}
+    .moment{position:relative;padding:0 0 36px 58px}
+    .moment:before{content:"";position:absolute;left:11px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--red)}
+    .moment time{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:700}
+    .moment h3{font:2rem "DM Serif Display",serif;margin:7px 0}
+    .moment p{color:var(--muted);line-height:1.7;max-width:570px;margin-bottom:0}
+    .photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 19px}
+    .polaroid{background:#fffdf7;padding:10px 10px 39px;box-shadow:0 8px 20px rgba(52,43,31,.12);position:relative;transform:rotate(var(--tilt));transition:transform .25s,box-shadow .25s}
+    .polaroid:hover{transform:rotate(0) translateY(-5px);box-shadow:var(--shadow);z-index:2}
+    .photo{aspect-ratio:4/5;background:linear-gradient(145deg,#d8cbb5,#eee5d5);display:flex;align-items:center;justify-content:center;text-align:center;color:#756e60;overflow:hidden;position:relative}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo .placeholder{padding:12px;font:1.2rem "Caveat",cursive}
+    .caption{position:absolute;bottom:10px;left:12px;right:12px;text-align:center;font:1.25rem "Caveat",cursive;color:#514d45}
+    .photo-tip{font-size:.8rem;color:var(--muted);line-height:1.6;margin-top:22px}
+    .letter-area{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:center}
+    .envelope{background:#d9c9ad;padding:25px;box-shadow:var(--shadow);transform:rotate(-2deg);max-width:330px;margin:auto;position:relative}
+    .envelope-inner{background:#f8f1e5;min-height:230px;padding:35px 20px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+    .envelope-inner strong{font:2.3rem "DM Serif Display",serif}
+    .envelope-inner span{font:1.5rem "Caveat",cursive;color:var(--red);margin-top:12px}
+    .letter{background:#fffaf0;padding:clamp(25px,5vw,52px);box-shadow:var(--shadow);position:relative;line-height:1.9;color:#5d584f}
+    .letter:before{content:"";position:absolute;inset:15px;border:1px solid rgba(185,76,76,.25);pointer-events:none}
+    .letter h3{font:2.3rem "DM Serif Display",serif;color:var(--ink);margin-bottom:20px}
+    .letter p{position:relative;margin-bottom:15px}
+    .sign{font:2rem "Caveat",cursive;color:var(--red);text-align:right;margin:22px 0 0}
+    .music-card{display:grid;grid-template-columns:180px 1fr;gap:25px;align-items:center;background:#e7dcc8;padding:22px;max-width:720px;margin:auto;box-shadow:var(--shadow)}
+    .record{width:160px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#272622 0 2px,#393832 3px 4px);display:grid;place-items:center;position:relative}
+    .record:after{content:"S + V";font:1.2rem "DM Serif Display",serif;background:var(--red);color:#fff;border-radius:50%;width:55px;height:55px;display:grid;place-items:center}
+    .music-card h3{font:2rem "DM Serif Display",serif;margin:0 0 7px}
+    .music-card p{font-size:.85rem;color:var(--muted);line-height:1.6}
+    .spotify{display:inline-block;margin-top:7px;background:#34332f;color:#f2e9d8;text-decoration:none;padding:12px 16px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+    .spotify-embed{display:block;width:100%;height:352px;border:0;border-radius:12px;margin-top:18px}
+    .future{text-align:center;padding:100px 0 115px;background:#e7dcc8}
+    .future h2{font:clamp(3rem,8vw,6rem)/.95 "DM Serif Display",serif;letter-spacing:-.05em;margin:15px 0}
+    .future p{font:1.65rem "Caveat",cursive;color:var(--red)}
+    footer{padding:24px 0;display:flex;justify-content:space-between;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:760px){
+      .hero{grid-template-columns:1fr;padding:55px 0;gap:45px}
+      .cover{max-width:360px}.cover-art{height:390px}
+      .section{padding:65px 0}.section-head{display:block}.section-intro{margin-top:15px}
+      .photo-grid{grid-template-columns:repeat(2,1fr);gap:18px 13px}
+      .letter-area{grid-template-columns:1fr;gap:30px}
+      .music-card{grid-template-columns:1fr;text-align:center}.record{margin:auto}
+      footer{gap:15px;flex-wrap:wrap}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+  </style>
+</head>
+<body>
+
+
+
+
+<section class="section" id="musica">
+      <div class="wrap">
+        <div class="section-head"><div><div class="chapter">Bienvenida bebe</div><h2>Para entrar en el mood</h2></div><p class="section-intro">Antes que todo, nuestra playlist, reproducilo mientras lees la página amor ❤</p></div>
+        <div class="music-card">
+          <div class="record"></div>
+          <div><div class="eyebrow">Side A · Santi &amp; Valen</div><h3>Nuestra banda sonora</h3><p></p><a class="spotify" id="spotifyLink" href="https://open.spotify.com/playlist/4LLWds304tgyQ7Yw7xggqx?si=133c1bdb2b9e4025" target="_blank" rel="noopener">Escuchar en Spotify ↗</a><iframe class="spotify-embed" title="Playlist de Santi y Valen en Spotify" src="https://open.spotify.com/embed/playlist/4LLWds304tgyQ7Yw7xggqx?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+        </div>
+      </div>
+    </section>
+	
+	
+  <header class="wrap topline"><span>Un álbum de un añito nuestro </span><span> +1 - 28.11.2026</span></header>
+  <main>
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">28 noviembre 2025 — 28 noviembre 2026</div>
+        <h1>365<br><em>días</em><br>de nosotros.</h1>
+        <p class="hero-copy">Nuestro primer aniversario, y seguimos por mucho más mi amor, hice esta paginita como recuerdo que vos tenes de la agenda, pero en este caso, digital, no es lo mismo pero bueno, le da un pequeño toque especial, teamo.</p>
+        <span class="scribble">hecho con amor, para vos bb ♡</span><br>
+        <a class="primary" href="#historia">Nuestro álbum <span>↘</span></a>
+      </div>
+      <div class="cover">
+        <div class="cover-art"><img class="cover-photo" src="fotos/portada.jpeg" alt="Santi y Valen juntos"></div>
+        <div class="cover-note"> unas fotitos nuestras · 2025—2026</div>
+      </div>
+    </section>
+
+    
+
+    <section class="section" id="historia">
+      <div class="wrap">
+        <div class="section-head"><div><div class="chapter">Capítulo 01</div><h2>Cómo empezó todo.</h2></div><p class="section-intro"></p></div>
+        <div class="timeline">
+          <article class="moment reveal"><time>El comienzo · 2025</time><h3>Después de tantos años</h3><p>Bueno aca empezo nuestro noviazgo en realidad, porque obviamente desde chicos siempre quisimos esto, pero yo veia tus fotos en instagram y con solo verlas, me ponia colorado, nervioso, y repetia "no puede ser tan pero tan linda, no puede ser"</p></article>
+          <article class="moment reveal"><time>Un momento especial</time><h3>Un recuerdo mío</h3><p>Sigo insistiendo que ese fin de semana que pasamos totalmente juntos, yendo a Rosario, entrando al cine, recorrer el shopping, perdiendonos en la libreria, chusmeando vidrieras, despues volver, ir a casa, pedir helado, mirar una peli, dormir, después ir a la costanera, fue hermoso, realmente lo senti como si viviesemos juntos, como si fuese algo que pasaría a futuro.</p></article>
+          <article class="moment reveal"><time>En algún punto del camino</time><h3>A pesar de los kilómetros</h3><p>Nuestras llamadas, nuestras noches, nuestras cartas, nuestras fotos, nuestros momentos, son lo que me mantiene un poquito más cerca, donde los kilometros se achican y donde te noto más cerca <3.</p></article>
+          <article class="moment reveal"><time>28 · 11 · 2026</time><h3>Nuestro primer aniversario</h3><p>Y un año después, seguimos eligiendo construir nuestra historia 🥹.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recuerdos">
+      <div class="wrap">
+        <div class="section-head"><div><div class="chapter">Capítulo 02</div><h2>Un resumen de<br>nuestro primer año</h2></div><p class="section-intro">Veinte recuerditos que son momentos que queremos guardar un poquito más cerca.</p></div>
+        <div class="photo-grid" id="photoGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="carta">
+      <div class="wrap">
+        <div class="section-head"><div><div class="chapter">Capítulo 03</div><h2>Unas palabras<br>para vos.</h2></div><p class="section-intro"><center>Te amo mi amor  ❤</p></div>
+        <div class="letter-area">
+          <div class="envelope"><div class="envelope-inner"><strong>Para mi bb ♡</strong><span>abrir cuando quieras ♡</span></div></div>
+          <article class="letter">
+            <h3>Bebe,</h3>
+            <p>Hoy se cumple nuestro primer añito y quería regalarte algo que pudieras recordar, volver a mirar y guardar. Algo muy parecido a lo que tenemos con nuestra agenda/albúm que estamos llenando donde muestra un poco de manera muy breve todo lo que vivimos.</p>
+            <p>Aunque haya distancia entre nosotros, compartimos momentos, conversaciones, risas y recuerditos que forman parte. Cada, "Buen día bebe", "¿Como estás mi amor?" "¿Llegaste amor?" "¿Como dormiste?" son detallitos que me alegran el dia, que seas tan atenta y detallista conmigo, lo amo tanto, me haces muy feliz mi amor, no te das una idea cuanto 😭💖 .</p>
+            <p>Te amo tanto mí preciosa, no es mucho pero bueno, a la distancia algo tengo que hacer, a veces pienso que no es suficiente con una cartita, asi que bueno, espero que te guste este mini-regalito jeje.</p>
+            <p>Feliz primer aniversario mi amor! Sería una mentira decir que sos todo lo que siempre soñé, porque nunca me atreví a soñar tanto ♡, te amo mi amor, te amo tanto.</p>
+            <div class="sign">Con amor, Santi</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="future"><div class="wrap"><div class="chapter">Fin del libro 1</div><h2></h2><p></p><div class="scribble">Santi &amp; Valen ♡</div></div></section>
+  </main>
+  <footer class="wrap"><span>365 — Santi &amp; Valen</span><span>Hecho especialmente para vos</span><span>28.11.2026</span></footer>
+  <script>
+    // PERSONALIZACIÓN: cambiá estas leyendas por recuerdos reales.
+    const captions = [
+      "Un beso hermoso", "Ese día especial", "De una tarde fria", "Un momento nuestro",
+      "Una tarde juntos", "Una foto favorita", "Una foto en el espejo", "Me encanta esta foto",
+      "Tu cumpleaños", "Foto de distraidos", "Foto en la costanera", "De compras",
+      "Nuestra primer foto", "En la costanera", "En tu camita", "Foto pre rosario",
+      "Nosotros ilustrados", "Lo preciosa que sos", "Nosotros", "Y todos los que faltan"
+    ];
+    const grid = document.getElementById("photoGrid");
+    const photoExtensions = [".jpg", ".jpg", ".jpeg", ".jpg", ".jpg", ".jpg", ".jpg", ".jpg", ".jpeg", ".jpg", ".jpeg", ".jpg", ".jpg", ".jpg", ".jpeg", ".jpeg", ".jpg", ".jpg", ".jpg", ".jpg"];
+    captions.forEach((caption, i) => {
+      const number = String(i + 1).padStart(2, "0");
+      const card = document.createElement("figure");
+      card.className = "polaroid reveal";
+      card.style.setProperty("--tilt", `${[-2,1.5,-1,2][i % 4]}deg`);
+      card.innerHTML = `<div class="photo"><span class="placeholder">Tu foto ${number}<br>♡</span><img src="fotos/foto-${number}${photoExtensions[i]}" alt="${caption}" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'"></div><figcaption class="caption">${caption}</figcaption>`;
+      grid.appendChild(card);
+    });
+    // Playlist de Spotify de Santi y Valen.
+    const spotifyPlaylist = "https://open.spotify.com/playlist/4LLWds304tgyQ7Yw7xggqx?si=133c1bdb2b9e4025";
+    document.getElementById("spotifyLink").href = spotifyPlaylist;
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
