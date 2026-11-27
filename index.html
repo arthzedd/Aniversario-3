@@ -122,7 +122,7 @@
         <a class="primary" href="#historia">Nuestro álbum <span>↘</span></a>
       </div>
       <div class="cover">
-        <div class="cover-art"><img class="cover-photo" src="fotos/portada.jpeg" alt="Santi y Valen juntos"></div>
+        <div class="cover-art"><img class="cover-photo" src="portada.jpeg" alt="Santi y Valen juntos"></div>
         <div class="cover-note"> unas fotitos nuestras · 2025—2026</div>
       </div>
     </section>
@@ -186,7 +186,7 @@
       const card = document.createElement("figure");
       card.className = "polaroid reveal";
       card.style.setProperty("--tilt", `${[-2,1.5,-1,2][i % 4]}deg`);
-      card.innerHTML = `<div class="photo"><span class="placeholder">Tu foto ${number}<br>♡</span><img src="fotos/foto-${number}${photoExtensions[i]}" alt="${caption}" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'"></div><figcaption class="caption">${caption}</figcaption>`;
+      card.innerHTML = `<div class="photo"><span class="placeholder">Tu foto ${number}<br>♡</span><img src="foto-${number}${photoExtensions[i]}" alt="${caption}" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'"></div><figcaption class="caption">${caption}</figcaption>`;
       grid.appendChild(card);
     });
     // Playlist de Spotify de Santi y Valen.
